@@ -27,15 +27,16 @@ const pool = new Pool({
 app.use(express.json()); 
 
 // Middleware: permite comunicação do frontend (CORS)
-app.use(cors());
+app.use(cors({
+    origin: '*', 
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true,
+    allowedHeaders: ['Content-Type', 'Authorization'], 
+}));
 
 
 
-app.use((req, res, next) => { 
-    res.header("Access-Control-Allow-Origin", "*");
-    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS"); 
-    res.header("Access-Control-Allow-Headers", "Content-Type, Authorization"); next(); 
-});
+
 // ROTA DE TESTE: Para verificar se o servidor está ativo
 app.get('/', (req, res) => {
     res.send('Servidor Ahadi Backend está funcionando!');
