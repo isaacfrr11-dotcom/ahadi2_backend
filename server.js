@@ -8,7 +8,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { Pool } = require('pg');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -83,8 +83,7 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-app.options('*', cors(corsOptions)); // responde preflight OPTIONS
-
+app.options(/.*/, cors(corsOptions)); // Express 5: regex
 // ============================================================
 // 5. Rotas de teste / health
 // ============================================================
